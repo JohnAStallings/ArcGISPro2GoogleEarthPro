@@ -3,12 +3,12 @@ To use the Earth Pro side, Google Earth Pro must be installed in its default loc
 
 This tool is simple to use, when in a Map View Go To Addin and open the Arc 2 Earth tool. 
 
-![image](https://github.com/user-attachments/assets/0cf73d53-10c4-4304-b681-b8e9ca0ed744)
+![Arc 2 Earth ribbon icon](ArcGISPro2GoogleEarthPro/Images/Arc2Earth32.png)
 
 
 A Dockpane will appear, dock it or float it its your choice.
 
-![image](https://github.com/user-attachments/assets/abc0de44-2b13-4d49-8569-fe680a1f0365)
+![The Arc 2 Earth pane in the Dark and Light themes](docs/pane.png)
 
 
 Use the Earth Pro / Earth Web switch to choose which Google Earth follows your map:
@@ -26,7 +26,13 @@ Choose Arc Settings, Light or Dark at the top of the pane to set the tool's them
 
 For full instructions inside ArcGIS Pro, press the About button.
 
+![The About window with instructions](docs/about.png)
+
 
 There are a few settings in Google Earth Pro that you will want to set before use.
 
 ![image](https://github.com/user-attachments/assets/aa9be582-2e7e-41d9-9d1b-a7b0dc76c551)
+
+
+## Credit
+The idea for this tool came from [ArcPro To GoogleEarth](https://github.com/ChrisStayte/ArcPro_To_GoogleEarth) by Chris Stayte. Thank you, Chris, for sharing it openly.
