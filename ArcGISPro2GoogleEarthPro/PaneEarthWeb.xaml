@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="ArcGISPro2GoogleEarthPro.PaneEarthWebView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="600"
+             Loaded="UserControl_Loaded"
+             xmlns:ui="clr-namespace:ArcGISPro2GoogleEarthPro"
+             Background="{DynamicResource A2E_Background}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ToolThemeDictionary/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <!-- Shown until Google Earth has loaded (or if it fails to load) -->
+        <TextBlock x:Name="StatusText" Text="Loading Google Earth..." FontSize="14" Foreground="{DynamicResource A2E_TextSecondary}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Margin="10"/>
+        <wv2:WebView2 x:Name="EarthBrowser" Visibility="Hidden"/>
+    </Grid>
+</UserControl>

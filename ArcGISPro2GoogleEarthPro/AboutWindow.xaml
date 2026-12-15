@@ -1,112 +1,295 @@
 ﻿<Window x:Class="ArcGISPro2GoogleEarthPro.AboutWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="About ArcGIS Pro 2 Earth"
-        Height="650" Width="450"
-        WindowStartupLocation="CenterScreen"
-        Background="White">
+        xmlns:local="clr-namespace:ArcGISPro2GoogleEarthPro"
+        Title="About Arc 2 Earth"
+        Width="480" Height="720" MinWidth="380" MinHeight="420"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="{DynamicResource A2E_Background}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <local:ToolThemeDictionary/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="ScrollBar" BasedOn="{StaticResource A2EScrollBarStyle}"/>
+            <Style x:Key="Body" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource A2E_Text}"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="Margin" Value="0,3,0,3"/>
+            </Style>
+            <Style x:Key="Step" TargetType="TextBlock" BasedOn="{StaticResource Body}">
+                <Setter Property="Margin" Value="10,2,0,2"/>
+            </Style>
+            <Style x:Key="H1" TargetType="TextBlock" BasedOn="{StaticResource Body}">
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+            <!-- Group heading above a set of sections -->
+            <Style x:Key="Group" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource A2E_Link}"/>
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Margin" Value="0,14,0,2"/>
+            </Style>
+            <!-- Sketch card: light paper so the drawings read in the light and dark themes -->
+            <Style x:Key="Sketch" TargetType="Border">
+                <Setter Property="Background" Value="#FAFBFC"/>
+                <Setter Property="BorderBrush" Value="#C8CDD3"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="4"/>
+                <Setter Property="Padding" Value="6"/>
+                <Setter Property="Margin" Value="0,6,0,6"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="MaxWidth" Value="400"/>
+            </Style>
+            <Style x:Key="Ink" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#2B2F33"/>
+                <Setter Property="FontSize" Value="10"/>
+            </Style>
+            <Style x:Key="Caption" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#5A6169"/>
+                <Setter Property="FontSize" Value="10"/>
+                <Setter Property="FontStyle" Value="Italic"/>
+            </Style>
+            <!-- One help section: a header row with a chevron that opens and closes the body -->
+            <Style x:Key="Section" TargetType="Expander">
+                <Setter Property="Foreground" Value="{DynamicResource A2E_Text}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Expander">
+                            <StackPanel>
+                                <ToggleButton Content="{TemplateBinding Header}" Cursor="Hand"
+                                              FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource A2E_Text}"
+                                              IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border Background="Transparent" BorderBrush="{DynamicResource A2E_Border}" BorderThickness="0,0,0,1" Padding="2,6,2,6">
+                                                <DockPanel>
+                                                    <TextBlock x:Name="Chevron" DockPanel.Dock="Left" FontFamily="Segoe MDL2 Assets" FontSize="10" FontWeight="Normal"
+                                                               Text="&#xE76C;" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource A2E_TextSecondary}"/>
+                                                    <ContentPresenter VerticalAlignment="Center"/>
+                                                </DockPanel>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsChecked" Value="True">
+                                                    <Setter TargetName="Chevron" Property="Text" Value="&#xE70D;"/>
+                                                    <Setter TargetName="Chevron" Property="Foreground" Value="{DynamicResource A2E_Primary}"/>
+                                                </Trigger>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Chevron" Property="Foreground" Value="{DynamicResource A2E_Primary}"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <ContentPresenter x:Name="Body" Visibility="Collapsed" Margin="14,4,0,10"/>
+                            </StackPanel>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsExpanded" Value="True">
+                                    <Setter TargetName="Body" Property="Visibility" Value="Visible"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <!-- The button legend: a small copy of each control, then what it does -->
+            <Style x:Key="LegendText" TargetType="TextBlock" BasedOn="{StaticResource Body}">
+                <Setter Property="Grid.Column" Value="1"/>
+                <Setter Property="Margin" Value="0,4,0,4"/>
+            </Style>
+            <Style x:Key="LegendPill" TargetType="Border">
+                <Setter Property="Width" Value="52"/>
+                <Setter Property="Height" Value="20"/>
+                <Setter Property="CornerRadius" Value="10"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="Margin" Value="0,4,12,4"/>
+            </Style>
+            <Style x:Key="PillText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="10"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
 
-    <Grid Margin="20">
-        <!-- Define Grid Rows -->
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <!-- Title -->
-            <RowDefinition Height="Auto"/>
-            <!-- Tool Description -->
-            <RowDefinition Height="Auto"/>
-            <!-- Legal Disclaimer -->
-            <RowDefinition Height="Auto"/>
-            <!-- Company Info -->
-            <RowDefinition Height="Auto"/>
-            <!-- Logo -->
-            <RowDefinition Height="Auto"/>
-            <!-- Close Button -->
-        </Grid.RowDefinitions>
-
-        <!-- Title -->
-        <TextBlock Text="ArcGIS Pro 2 Google Earth Pro - Public Release"
-                   FontSize="18" FontWeight="Bold"
-                   Foreground="DarkSlateGray"
-                   HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,10"
-                   Grid.Row="0"/>
-
-        <!-- Tool Description -->
-        <Border BorderBrush="LightGray" BorderThickness="1" Padding="10" Grid.Row="1">
-            <TextBlock Text="This tool provides seamless integration between ArcGIS Pro and Google Earth Pro."
-                       FontSize="14" TextWrapping="Wrap"
-                       Foreground="Black"
-                       HorizontalAlignment="Center"/>
+    <DockPanel>
+        <!-- Header: logo -->
+        <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource A2E_Border}" BorderThickness="0,0,0,1" Padding="20,16,20,14">
+            <Image Source="{DynamicResource A2E_Logo}" MaxWidth="400" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"
+                   AutomationProperties.Name="Kyper: Regulatory GIS and Geospatial Services"/>
         </Border>
 
-        <!-- Legal Disclaimer -->
-        <Border BorderBrush="DarkRed" BorderThickness="1" Padding="10" Grid.Row="2" Margin="0,10,0,10">
-            <TextBlock Text="This software is provided 'as-is', without warranty of any kind, express or implied. Use at your own risk. Kyper GIS, LLC and the developers are not responsible for any issues, damages, or errors resulting from its use."
-                       FontSize="12" TextWrapping="Wrap"
-                       Foreground="DarkRed"
-                       HorizontalAlignment="Center"/>
+        <!-- Footer: version and Close -->
+        <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource A2E_Border}" BorderThickness="0,1,0,0" Padding="16,10">
+            <DockPanel LastChildFill="False">
+                <TextBlock Name="VersionText" VerticalAlignment="Center" Foreground="{DynamicResource A2E_TextSecondary}"/>
+                <Button DockPanel.Dock="Right" Content="Close" IsCancel="True" Click="CloseButton_Click" Padding="18,5"
+                        Style="{StaticResource A2EPrimaryButtonStyle}"/>
+            </DockPanel>
         </Border>
 
-        <!-- Company Info -->
-        <Border BorderBrush="LightGray" BorderThickness="1" Padding="10" Grid.Row="3" Margin="0,10,0,10">
-            <TextBlock Text="KYPER is a team of analyst professionals who can speak to all aspects of DOT Class Location and H/MCA studies, implement our Clients' interpretations in the application of regulatory code to their own pipeline systems, and advise on precedents and interpretations with integrity and conservative logic to ensure Client Operators stay in compliance with state and federal safety standards."
-                       FontSize="14" TextWrapping="Wrap"
-                       Foreground="Black"
-                       HorizontalAlignment="Center"/>
-        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Name="Root" Margin="16,10,16,16">
 
-        <StackPanel Grid.Row="4" HorizontalAlignment="Center" Margin="0,20,0,20">
-            <!-- Website Hyperlink -->
-            <TextBlock FontSize="14" Foreground="Blue" TextDecorations="Underline" Cursor="Hand"
-               MouseLeftButtonUp="OpenWebsite">
-        <Run Text="Visit Kyper GIS LLC Website"/>
-            </TextBlock>
+                <TextBlock Style="{StaticResource H1}" Text="Arc 2 Earth – How To"/>
+                <TextBlock Style="{StaticResource Body}">
+                    Arc 2 Earth keeps Google Earth looking at the same place as your ArcGIS Pro map. Pan or zoom the map and Google Earth follows.
+                    Click a heading below to open it, or type in the box to find a topic.
+                </TextBlock>
 
-            <!-- Email Hyperlink -->
-            <TextBlock FontSize="14" Foreground="Blue" TextDecorations="Underline" Cursor="Hand" Margin="0,10,0,0"
-               MouseLeftButtonUp="SendEmail">
-        <Run Text="Contact Regulatory Group"/>
-            </TextBlock>
-        </StackPanel>
+                <DockPanel Margin="0,8,0,2">
+                    <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0">
+                        <Hyperlink Click="ExpandAll_Click" Foreground="{DynamicResource A2E_Link}">Expand all</Hyperlink>
+                        <Run Text=" · " Foreground="{DynamicResource A2E_TextSecondary}"/>
+                        <Hyperlink Click="CollapseAll_Click" Foreground="{DynamicResource A2E_Link}">Collapse all</Hyperlink>
+                    </TextBlock>
+                    <Grid>
+                        <TextBox Name="FindBox" TextChanged="FindBox_TextChanged" Style="{StaticResource A2ETextBoxStyle}"
+                                 AutomationProperties.Name="Find in help"
+                                 ToolTip="Type a word (for example zoom, stop, tilt) to show and open only the sections that mention it."/>
+                        <TextBlock Name="FindHint" Text="Find in help..." IsHitTestVisible="False" Margin="7,0,0,0" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource A2E_TextSecondary}"/>
+                    </Grid>
+                </DockPanel>
+                <TextBlock Name="FindNone" Style="{StaticResource Body}" Visibility="Collapsed"
+                           Text="No section mentions that. Try another word."/>
 
-        <!-- Close Button -->
-        <Button Content="Close"
-                Width="100" Height="35"
-                HorizontalAlignment="Center" Grid.Row="5" Margin="0,20,0,10"
-                Background="DarkSlateGray"
-                Foreground="White"
-                FontSize="14"
-                FontWeight="Bold"
-                Cursor="Hand"
-                Click="CloseButton_Click">
+                <!-- ============================================================ -->
+                <TextBlock Style="{StaticResource Group}" Text="Getting started"/>
+                <Expander Style="{StaticResource Section}" Header="Quick start" IsExpanded="True">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Step}"><Bold>1.</Bold> Open a map in ArcGIS Pro.</TextBlock>
+                        <TextBlock Style="{StaticResource Step}"><Bold>2.</Bold> Set the switch to <Bold>Earth Pro</Bold> or <Bold>Earth Web</Bold>.</TextBlock>
+                        <TextBlock Style="{StaticResource Step}"><Bold>3.</Bold> Press <Bold>Start</Bold>, then pan and zoom your map. Google Earth follows.</TextBlock>
+                        <TextBlock Style="{StaticResource Step}"><Bold>4.</Bold> Press <Bold>Stop</Bold> when you are done.</TextBlock>
 
-            <!-- Rounded Corners via ControlTemplate -->
-            <Button.Template>
-                <ControlTemplate TargetType="Button">
-                    <Border Background="{TemplateBinding Background}" CornerRadius="10">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                </ControlTemplate>
-            </Button.Template>
+                        <Border Style="{StaticResource Sketch}">
+                            <Viewbox Stretch="Uniform">
+                                <Canvas Width="340" Height="132">
+                                    <!-- Pro map -->
+                                    <TextBlock Canvas.Left="4" Canvas.Top="0" Style="{StaticResource Ink}" FontWeight="Bold" Text="ArcGIS Pro map"/>
+                                    <Rectangle Canvas.Left="4" Canvas.Top="16" Width="140" Height="84" Fill="#EEF3E8" Stroke="#B0B6BD"/>
+                                    <Path Stroke="#2C5A7D" StrokeThickness="3" Data="M5,82 C44,42 84,76 143,32"/>
+                                    <Path Stroke="#8A9199" StrokeThickness="2" Data="M50,17 L86,99"/>
+                                    <Ellipse Canvas.Left="66" Canvas.Top="55" Width="9" Height="9" Fill="#E8692A" Stroke="White"/>
+                                    <!-- Arrow -->
+                                    <Path Stroke="#E8692A" StrokeThickness="3" Fill="#E8692A" Data="M152,58 L180,58 M178,52 L188,58 L178,64 Z"/>
+                                    <TextBlock Canvas.Left="153" Canvas.Top="68" Style="{StaticResource Caption}" Text="follows"/>
+                                    <!-- Google Earth -->
+                                    <TextBlock Canvas.Left="196" Canvas.Top="0" Style="{StaticResource Ink}" FontWeight="Bold" Text="Google Earth"/>
+                                    <Rectangle Canvas.Left="196" Canvas.Top="16" Width="140" Height="84" Fill="#5E7F52" Stroke="#3C5334"/>
+                                    <Path Stroke="#2A4A66" StrokeThickness="5" Data="M197,82 C236,42 276,76 335,32"/>
+                                    <Path Stroke="#D9D2BF" StrokeThickness="2.5" Data="M242,17 L278,99"/>
+                                    <Ellipse Canvas.Left="258" Canvas.Top="55" Width="9" Height="9" Fill="#E8692A" Stroke="White"/>
+                                    <TextBlock Canvas.Left="4" Canvas.Top="104" Style="{StaticResource Caption}" Width="332" TextWrapping="Wrap"
+                                               Text="Same center, about the same amount of ground. Moving Google Earth doesn't move your map."/>
+                                </Canvas>
+                            </Viewbox>
+                        </Border>
+                    </StackPanel>
+                </Expander>
+                <Expander Style="{StaticResource Section}" Header="Buttons at a glance">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Style="{StaticResource LegendPill}" Width="36" Height="18" CornerRadius="9" Background="{DynamicResource A2E_Highlight}">
+                            <Ellipse Width="12" Height="12" Fill="{DynamicResource A2E_OnHighlight}" HorizontalAlignment="Left" Margin="3,0"/>
+                        </Border>
+                        <TextBlock Style="{StaticResource LegendText}"><Bold>Earth Pro / Earth Web switch.</Bold> Chooses which Google Earth follows your map. It is locked while tracking, so press Stop before you change it.</TextBlock>
+                        <Grid Grid.Row="1" Width="52" Height="20" VerticalAlignment="Top" Margin="0,4,12,4">
+                            <Rectangle Height="4" Fill="{DynamicResource A2E_Border}" RadiusX="2" RadiusY="2"/>
+                            <Ellipse Width="12" Height="12" Fill="{DynamicResource A2E_Highlight}" Stroke="{DynamicResource A2E_OnHighlight}"/>
+                        </Grid>
+                        <TextBlock Grid.Row="1" Style="{StaticResource LegendText}"><Bold>Earth Web zoom.</Bold> Fine-tunes how far out Earth Web sits. It only appears on the Earth Web side.</TextBlock>
+                        <Border Grid.Row="2" Style="{StaticResource LegendPill}" CornerRadius="3" Background="{DynamicResource A2E_Primary}" BorderBrush="{DynamicResource A2E_PrimaryPressed}" BorderThickness="1"><TextBlock Style="{StaticResource PillText}" Foreground="{DynamicResource A2E_OnPrimary}" Text="Start"/></Border>
+                        <TextBlock Grid.Row="2" Style="{StaticResource LegendText}"><Bold>Start.</Bold> Opens Google Earth if needed and starts tracking. The button is orange when tracking is off and blue when it is on.</TextBlock>
+                        <Border Grid.Row="3" Style="{StaticResource LegendPill}" CornerRadius="3" Background="{DynamicResource A2E_Panel}" BorderBrush="{DynamicResource A2E_Border}" BorderThickness="1"><TextBlock Style="{StaticResource PillText}" Foreground="{DynamicResource A2E_Text}" Text="Stop"/></Border>
+                        <TextBlock Grid.Row="3" Style="{StaticResource LegendText}"><Bold>Stop.</Bold> Stops tracking. Google Earth stays open where it is.</TextBlock>
+                        <Border Grid.Row="4" Style="{StaticResource LegendPill}" CornerRadius="3" Background="{DynamicResource A2E_Panel}" BorderBrush="{DynamicResource A2E_Border}" BorderThickness="1"><TextBlock Style="{StaticResource PillText}" Foreground="{DynamicResource A2E_Text}" Text="Maps"/></Border>
+                        <TextBlock Grid.Row="4" Style="{StaticResource LegendText}"><Bold>Google Maps.</Bold> Opens the center of your map in Google Maps. It works whether or not tracking is on.</TextBlock>
+                        <Border Grid.Row="5" Style="{StaticResource LegendPill}" CornerRadius="3" Background="{DynamicResource A2E_Highlight}" BorderBrush="{DynamicResource A2E_Highlight}" BorderThickness="1"><TextBlock Style="{StaticResource PillText}" Foreground="{DynamicResource A2E_OnHighlight}" Text="Light"/></Border>
+                        <TextBlock Grid.Row="5" Style="{StaticResource LegendText}"><Bold>Theme picker.</Bold> <Bold>Arc Settings</Bold> uses the same light or dark theme as ArcGIS Pro. <Bold>Light</Bold> and <Bold>Dark</Bold> change only this tool. Your choice is remembered.</TextBlock>
+                    </Grid>
+                </Expander>
 
-            <!-- Hover & Press Effects -->
-            <Button.Style>
-                <Style TargetType="Button">
-                    <Setter Property="BorderThickness" Value="2"/>
-                    <Style.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="SlateGray"/>
-                            <Setter Property="Effect">
-                                <Setter.Value>
-                                    <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="2"/>
-                                </Setter.Value>
-                            </Setter>
-                        </Trigger>
-                        <Trigger Property="IsPressed" Value="True">
-                            <Setter Property="Background" Value="LightGray"/>
-                        </Trigger>
-                    </Style.Triggers>
-                </Style>
-            </Button.Style>
-        </Button>
-    </Grid>
+                <!-- ============================================================ -->
+                <TextBlock Style="{StaticResource Group}" Text="Using Google Earth"/>
+                <Expander Style="{StaticResource Section}" Header="Earth Pro or Earth Web: which one?">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Body}"><Bold>Earth Pro</Bold> is the Google Earth Pro desktop app, in its own window. It must be installed in its default location. If it isn't running, Start opens it, which takes a few seconds.</TextBlock>
+                        <TextBlock Style="{StaticResource Body}"><Bold>Earth Web</Bold> is Google Earth on the Web, in a pane inside ArcGIS Pro that you can dock or float. There is no Google Earth to install, but it needs an internet connection.</TextBlock>
+                    </StackPanel>
+                </Expander>
+                <Expander Style="{StaticResource Section}" Header="Set up Google Earth Pro">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Body}">These settings help Google Earth Pro keep up with your map. You only need to set them once.</TextBlock>
+                        <TextBlock Style="{StaticResource Step}"><Bold>1.</Bold> In Google Earth Pro, open <Bold>Tools &gt; Options</Bold> and go to the <Bold>Navigation</Bold> tab.</TextBlock>
+                        <TextBlock Style="{StaticResource Step}"><Bold>2.</Bold> Drag <Bold>Fly-To Speed</Bold> all the way to <Bold>Fast</Bold> (5.0).</TextBlock>
+                        <TextBlock Style="{StaticResource Step}"><Bold>3.</Bold> Choose <Bold>Do not automatically tilt while zooming</Bold>.</TextBlock>
+                        <TextBlock Style="{StaticResource Step}"><Bold>4.</Bold> Click <Bold>OK</Bold>.</TextBlock>
+                    </StackPanel>
+                </Expander>
+                <Expander Style="{StaticResource Section}" Header="Match the zoom in Earth Web">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Body}">If Earth Web shows more or less ground than your map, move the <Bold>Earth Web zoom</Bold> slider. Right moves Earth farther out and left moves it closer.</TextBlock>
+                        <TextBlock Style="{StaticResource Body}">You can move it while tracking to see the change right away. Your setting is remembered the next time you use the tool.</TextBlock>
+                    </StackPanel>
+                </Expander>
+                <Expander Style="{StaticResource Section}" Header="Google Maps and Street View">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Body}">Press <Bold>Google Maps</Bold> to open the center of your map in your web browser, marked with a pin.</TextBlock>
+                        <TextBlock Style="{StaticResource Body}">For Street View, click the Street View picture in Google Maps or drag the yellow Pegman onto a road. Street View isn't available everywhere.</TextBlock>
+                    </StackPanel>
+                </Expander>
+
+                <!-- ============================================================ -->
+                <TextBlock Style="{StaticResource Group}" Text="Good to know"/>
+                <Expander Style="{StaticResource Section}" Header="Tips and troubleshooting">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Body}"><Bold>It's one way.</Bold> Moving Google Earth doesn't move your map. The next time you pan or zoom the map, Google Earth catches up.</TextBlock>
+                        <TextBlock Style="{StaticResource Body}"><Bold>Always north up, looking straight down.</Bold> Google Earth doesn't follow a rotated map or a tilted 3D scene.</TextBlock>
+                        <TextBlock Style="{StaticResource Body}"><Bold>Closed Google Earth by accident?</Bold> While tracking is on, the Earth Web pane comes back by itself, and Google Earth Pro reopens the next time you move the map.</TextBlock>
+                        <TextBlock Style="{StaticResource Body}"><Bold>Closing the tool pane doesn't stop tracking.</Bold> Click Arc 2 Earth on the Add-In tab to open it again, then press Stop.</TextBlock>
+                        <TextBlock Style="{StaticResource Body}"><Bold>Google Earth Pro won't open?</Bold> Check that it is installed in its default location, or switch to Earth Web.</TextBlock>
+                        <TextBlock Style="{StaticResource Body}"><Bold>Earth Web stays blank or fails to load?</Bold> Check your internet connection, and that your network allows earth.google.com.</TextBlock>
+                        <TextBlock Style="{StaticResource Body}"><Bold>The A2E folder</Bold> in your Documents holds one small file, update_view.kml, which tells Google Earth Pro where to look. It is replaced each time the map moves, and it's safe to delete when you aren't tracking.</TextBlock>
+                    </StackPanel>
+                </Expander>
+
+                <!-- ============================================================ -->
+                <TextBlock Style="{StaticResource Group}" Text="About"/>
+                <Expander Style="{StaticResource Section}" Header="About Kyper GIS">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Body}" Text="KYPER is a team of analyst professionals who can speak to all aspects of DOT Class Location and H/MCA studies, implement our Clients' interpretations in the application of regulatory code to their own pipeline systems, and advise on precedents and interpretations with integrity and conservative logic to ensure Client Operators stay in compliance with state and federal safety standards."/>
+                        <TextBlock Style="{StaticResource Body}">
+                            <Hyperlink Click="Website_Click" Foreground="{DynamicResource A2E_Link}">Visit the Kyper GIS website</Hyperlink>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource Body}">
+                            <Hyperlink Click="Email_Click" Foreground="{DynamicResource A2E_Link}">Contact the Regulatory Group</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </Expander>
+                <Expander Style="{StaticResource Section}" Header="Requirements and disclaimer">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Body}">Public release. Requires ArcGIS Pro 3.7 or later.</TextBlock>
+                        <TextBlock Style="{StaticResource Body}" Text="This software is provided 'as-is', without warranty of any kind, express or implied. Use at your own risk. Kyper GIS, LLC and the developers are not responsible for any issues, damages, or errors resulting from its use."/>
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
 </Window>

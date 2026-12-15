@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" GeneratedClassNamespace="ArcGISPro2GoogleEarthPro.Properties" GeneratedClassName="Settings" CurrentProfile="(Default)">
+  <Profiles>
+    <Profile Name="(Default)" />
+  </Profiles>
+  <Settings>
+    <Setting Name="EarthWebZoom" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">1.65</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

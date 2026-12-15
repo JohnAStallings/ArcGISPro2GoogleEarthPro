@@ -1,8 +1,8 @@
 ﻿<ArcGIS defaultAssembly="ArcGISPro2GoogleEarthPro.dll" defaultNamespace="ArcGISPro2GoogleEarthPro" xmlns="http://schemas.esri.com/DADF/Registry" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.esri.com/DADF/Registry file:///C:/Program%20Files/ArcGIS/Pro/bin/ArcGIS.Desktop.Framework.xsd">
-  <AddInInfo id="{b11a26f5-bcfb-4602-bfaf-8162b6b727a6}" version="1.0" desktopVersion="3.4.55405" product="ArcGISPro">
+  <AddInInfo id="{b11a26f5-bcfb-4602-bfaf-8162b6b727a6}" version="1.1" desktopVersion="3.7" product="ArcGISPro">
     <Name>ArcGISPro2GoogleEarthPro</Name>
-    <Description>ArcGIS Pro to Google Earth Pro referencing. This tool allows for a similiar view to be seen in near realtime in Google Earth Pro as what is seen in ArcGIS Pro.</Description>
-    <Image>Images\Compass32.png</Image>
+    <Description>ArcGIS Pro to Google Earth referencing. Google Earth Pro, or Google Earth on the Web in a pane inside ArcGIS Pro, follows the ArcGIS Pro map in near real time. Also opens the current location in Google Maps.</Description>
+    <Image>Images\Arc2Earth32.png</Image>
     <Author>JohnAStallings</Author>
     <Company>Kyper GIS, LLC.</Company>
     <Date>5/6/2025 7:51:23 AM</Date>
@@ -29,13 +29,16 @@
       <controls>
         <!-- add your controls here -->
         <button id="ArcGISPro2GoogleEarthPro_ButtonAGP2GEP" caption="Arc 2 Earth" className="ButtonAGP2GEP" loadOnClick="true" smallImage="Images\Arc2Earth16.png" largeImage="Images\Arc2Earth32.png">
-          <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
+          <tooltip heading="ArcGIS Pro 2 Earth">Keep Google Earth Pro or Google Earth on the Web looking at the same place as the active map.<disabledText /></tooltip>
         </button>
         
       </controls>
       <dockPanes>
-        <dockPane id="ArcGISPro2GoogleEarthPro_ToolViewer" caption="Tool Viewer" className="ToolViewerViewModel" dock="group" dockWith="esri_core_projectDockPane" image="Images\Compass16.png">
+        <dockPane id="ArcGISPro2GoogleEarthPro_ToolViewer" caption="Arc 2 Earth" className="ToolViewerViewModel" dock="group" dockWith="esri_core_projectDockPane" image="Images\Arc2Earth16.png">
           <content className="ToolViewerView" />
+        </dockPane>
+        <dockPane id="ArcGISPro2GoogleEarthPro_PaneEarthWeb" caption="Google Earth Web" className="PaneEarthWebViewModel" dock="float" image="Images\Arc2Earth16.png">
+          <content className="PaneEarthWebView" />
         </dockPane>
       </dockPanes>
       <menus></menus>

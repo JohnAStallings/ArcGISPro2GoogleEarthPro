@@ -38,6 +38,7 @@ namespace ArcGISPro2GoogleEarthPro
             //TODO - add your business logic
             //return false to ~cancel~ Application close
             ToolViewerViewModel.Close();
+            if (PaneEarthWebViewModel.IsShown()) { PaneEarthWebViewModel.Close(); }
             return true;
         }
 

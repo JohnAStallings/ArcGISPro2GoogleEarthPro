@@ -1,0 +1,19 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Kyper brand palette, light theme. The same keys are in A2EColorsDark.xaml.
+         Orange is only for the main action and key highlights -->
+    <SolidColorBrush x:Key="A2E_Background"     Color="#F4F2EC"/>
+    <SolidColorBrush x:Key="A2E_Panel"          Color="#E9E5DB"/>
+    <SolidColorBrush x:Key="A2E_Input"          Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="A2E_Border"         Color="#C9C2B3"/>
+    <SolidColorBrush x:Key="A2E_Text"           Color="#0E1A24"/>
+    <SolidColorBrush x:Key="A2E_TextSecondary"  Color="#4A5862"/>
+    <SolidColorBrush x:Key="A2E_Link"           Color="#A9440F"/>
+    <SolidColorBrush x:Key="A2E_Primary"        Color="#E8692A"/>
+    <SolidColorBrush x:Key="A2E_PrimaryHover"   Color="#F08A55"/>
+    <SolidColorBrush x:Key="A2E_PrimaryPressed" Color="#C9551C"/>
+    <SolidColorBrush x:Key="A2E_OnPrimary"      Color="#0E1A24"/>
+    <SolidColorBrush x:Key="A2E_Highlight"      Color="#2C5A7D"/>
+    <SolidColorBrush x:Key="A2E_OnHighlight"    Color="#F4F2EC"/>
+    <BitmapImage x:Key="A2E_Logo" UriSource="pack://application:,,,/ArcGISPro2GoogleEarthPro;component/Images/kyper-logo-horizontal-for-light-bg-medium.png"/>
+</ResourceDictionary>

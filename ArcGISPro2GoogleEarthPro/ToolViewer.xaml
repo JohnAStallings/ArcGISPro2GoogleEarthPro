@@ -8,13 +8,20 @@
              xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"                       
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300"
-             d:DataContext="{Binding Path=ui.ToolViewerViewModel}" Loaded="PageLoaded">
+             d:DataContext="{Binding Path=ui.ToolViewerViewModel}" Loaded="PageLoaded"
+             Background="{DynamicResource A2E_Background}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ToolThemeDictionary/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Label  Grid.Row="0" Content="(For Public Release) - ArcGIS Pro 2 Google Earth Pro"/>
         <Frame x:Name="frmToolViewer" NavigationUIVisibility="Hidden" Grid.Row="1" Content="{Binding Viewer, Mode=TwoWay}"/>
 
     </Grid>

@@ -1,0 +1,180 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Shared styles. Colors come from A2EColorsLight/Dark.xaml (merged beside this by ToolThemeDictionary), so every brush
+         is a DynamicResource. Controls have their own templates: Pro's would keep Pro's light or dark colors -->
+
+    <!-- Every button: panel color with a border, blue on hover -->
+    <Style x:Key="A2EButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource A2E_Panel}"/>
+        <Setter Property="Foreground" Value="{DynamicResource A2E_Text}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource A2E_Border}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,4"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3">
+                        <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource A2E_Highlight}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource A2E_Highlight}"/>
+                <Setter Property="Foreground" Value="{DynamicResource A2E_OnHighlight}"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource A2E_Border}"/>
+                <Setter Property="Foreground" Value="{DynamicResource A2E_Text}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- The one main action of a window: brand orange with navy text -->
+    <Style x:Key="A2EPrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource A2EButtonStyle}">
+        <Setter Property="Background" Value="{DynamicResource A2E_Primary}"/>
+        <Setter Property="Foreground" Value="{DynamicResource A2E_OnPrimary}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource A2E_PrimaryPressed}"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource A2E_PrimaryHover}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource A2E_PrimaryPressed}"/>
+                <Setter Property="Foreground" Value="{DynamicResource A2E_OnPrimary}"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource A2E_PrimaryPressed}"/>
+                <Setter Property="Foreground" Value="{DynamicResource A2E_OnPrimary}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- One choice of the theme picker -->
+    <Style x:Key="A2EChoiceStyle" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource A2E_Text}"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Bd" Background="Transparent" CornerRadius="2" Padding="7,3">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource A2E_Border}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource A2E_Highlight}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource A2E_OnHighlight}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="A2ETextBoxStyle" TargetType="TextBox">
+        <Setter Property="Background" Value="{DynamicResource A2E_Input}"/>
+        <Setter Property="Foreground" Value="{DynamicResource A2E_Text}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource A2E_Text}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource A2E_Border}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="3,2"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                      HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="BorderBrush" Value="{DynamicResource A2E_Highlight}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Invisible click area on either side of a slider or scroll bar thumb -->
+    <Style x:Key="A2EPageButtonStyle" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Border Background="Transparent"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="A2ESliderStyle" TargetType="Slider">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid Height="20" Background="Transparent">
+                        <Border Height="4" CornerRadius="2" Background="{DynamicResource A2E_Border}" VerticalAlignment="Center"/>
+                        <Track x:Name="PART_Track">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="Slider.DecreaseLarge" Style="{StaticResource A2EPageButtonStyle}"/>
+                            </Track.DecreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb Cursor="Hand">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Ellipse Width="14" Height="14" Fill="{DynamicResource A2E_Highlight}" Stroke="{DynamicResource A2E_OnHighlight}"/>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource A2EPageButtonStyle}"/>
+                            </Track.IncreaseRepeatButton>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Vertical scroll bar -->
+    <Style x:Key="A2EScrollBarStyle" TargetType="ScrollBar">
+        <Setter Property="Width" Value="12"/>
+        <Setter Property="MinWidth" Value="12"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Grid Background="{DynamicResource A2E_Panel}">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageUpCommand" Style="{StaticResource A2EPageButtonStyle}"/>
+                            </Track.DecreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb MinHeight="24">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border Background="Transparent">
+                                                <Border Margin="3,1" CornerRadius="3" Background="{DynamicResource A2E_TextSecondary}" Opacity="0.6"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageDownCommand" Style="{StaticResource A2EPageButtonStyle}"/>
+                            </Track.IncreaseRepeatButton>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
